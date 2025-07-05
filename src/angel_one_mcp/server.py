@@ -728,9 +728,8 @@ async def estimate_charges(orders: List[Dict[str, Any]]) -> Dict[str, Any]:
 # =============================================================================
 # SERVER STARTUP
 # =============================================================================
-
-if __name__ == "__main__":
-    # Validate environment variables on startup
+def main():
+    """Main entry point for the MCP server"""
     try:
         validate_environment()
         logger.info("Angel One MCP Server starting...")
@@ -742,4 +741,7 @@ if __name__ == "__main__":
         
     except Exception as e:
         logger.error(f"Failed to start server: {e}")
-        exit(1) 
+        exit(1)
+
+if __name__ == "__main__":
+    main()
