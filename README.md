@@ -1,6 +1,8 @@
 # Angel One MCP Server
 
-A Model Context Protocol (MCP) server that provides comprehensive trading and market data functionality for Angel One (Angel Broking) through their SmartAPI.
+Angel One Limited (formerly Angel Broking Limited) is India's leading stockbroker firm established in 1996, serving over 24.7 million clients across major Indian stock exchanges including BSE and NSE. This server provides access to Indian equity markets, commodities, and derivatives trading.
+
+A Model Context Protocol (MCP) server that provides comprehensive trading and market data functionality for Angel One through their SmartAPI.
 
 ## Features
 
@@ -44,7 +46,11 @@ pip install angel-one-mcp
 
 ## Configuration
 
-1. Create a `.env` file with your Angel One credentials:
+You can configure your Angel One credentials using either of these approaches:
+
+### Option 1: Environment Variables (Recommended)
+
+Create a `.env` file in your project directory:
 
 ```bash
 ANGEL_ONE_API_KEY=your_api_key
@@ -55,7 +61,22 @@ MAX_ORDER_QUANTITY=10000
 DRY_RUN_MODE=false
 ```
 
-2. Configure in Claude Desktop (`claude_desktop_config.json`):
+Then configure Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "angel-one-trading": {
+      "command": "python",
+      "args": ["-m", "angel_one_mcp.server"]
+    }
+  }
+}
+```
+
+### Option 2: Direct Configuration
+
+Configure credentials directly in Claude Desktop (`claude_desktop_config.json`):
 
 ```json
 {
@@ -73,6 +94,8 @@ DRY_RUN_MODE=false
   }
 }
 ```
+
+**Note:** Option 1 is recommended as it keeps sensitive credentials separate from configuration files.
 
 ## Usage Examples
 
