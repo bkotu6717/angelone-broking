@@ -40,6 +40,22 @@ A Model Context Protocol (MCP) server that provides comprehensive trading and ma
 
 ## Installation
 
+### Development Installation (Current)
+
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/angel-one-mcp-server.git
+cd angel-one-mcp-server
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install in development mode
+pip install -e .
+```
+
+### PyPI Installation (Coming Soon)
+
 ```bash
 pip install angel-one-mcp
 ```
