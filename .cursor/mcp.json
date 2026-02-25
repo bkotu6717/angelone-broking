@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "angel-one-trading": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "angel_one_mcp.server"],
+      "cwd": ".",
+      "env": {
+        "ANGEL_ONE_API_KEY": "rbtXLNqV",
+        "ANGEL_ONE_CLIENT_CODE": "H67486",
+        "ANGEL_ONE_PASSWORD": "Haratandithi78!@",
+        "ANGEL_ONE_TOTP_SECRET": "cb0cc1b0-2651-4f34-bccd-0d111bfe00ee",
+        "MAX_ORDER_QUANTITY": "10000",
+        "DRY_RUN_MODE": "false",
+        "MCP_TRANSPORT": "stdio"
+      }
+    }
+  }
+}

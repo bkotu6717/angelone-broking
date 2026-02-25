@@ -24,8 +24,13 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Initialize FastMCP server
-mcp = FastMCP("angel-one-trading")
+# Initialize FastMCP server (same pattern as mcp-opportunity-es)
+# PORT is used by Cloud Run / many hosts; MCP_HTTP_PORT for explicit config
+mcp = FastMCP(
+    "angel-one-trading",
+    host=os.getenv("MCP_HTTP_HOST", "0.0.0.0"),
+    port=int(os.getenv("PORT", os.getenv("MCP_HTTP_PORT", "3040"))),
+)
 
 # Global SmartConnect instance
 smart_api: Optional[SmartConnect] = None
@@ -41,6 +46,11 @@ TOTP_SECRET = os.getenv("ANGEL_ONE_TOTP_SECRET")
 # Safety configurations
 MAX_ORDER_QUANTITY = int(os.getenv("MAX_ORDER_QUANTITY", "10000"))
 DRY_RUN_MODE = os.getenv("DRY_RUN_MODE", "false").lower() == "true"
+
+# Transport: "stdio" for Cursor/Claude Desktop, "streamable-http" for HTTP (same as mcp-opportunity-es)
+MCP_TRANSPORT = os.getenv("MCP_TRANSPORT", "streamable-http").lower()
+MCP_HTTP_HOST = os.getenv("MCP_HTTP_HOST", "127.0.0.1")
+MCP_HTTP_PORT = int(os.getenv("MCP_HTTP_PORT", "3040"))
 
 def validate_environment():
     """Validate required environment variables"""
@@ -735,9 +745,15 @@ def main():
         logger.info("Angel One MCP Server starting...")
         logger.info(f"DRY RUN MODE: {DRY_RUN_MODE}")
         logger.info(f"MAX ORDER QUANTITY: {MAX_ORDER_QUANTITY}")
-        
-        # Run the FastMCP server
-        mcp.run(transport='stdio')
+        logger.info(f"TRANSPORT: {MCP_TRANSPORT}")
+
+        if MCP_TRANSPORT in ("http", "streamable-http"):
+            # Streamable HTTP: uses mcp.settings.port and mcp.settings.host (same as mcp-opportunity-es)
+            logger.info("Starting Angel One MCP server (streamable-http) on port %s...", mcp.settings.port)
+            mcp.run(transport="streamable-http")
+        else:
+            # STDIO: for Cursor/Claude Desktop (client spawns process)
+            mcp.run(transport="stdio")
         
     except Exception as e:
         logger.error(f"Failed to start server: {e}")
