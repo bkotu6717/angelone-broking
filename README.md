@@ -57,7 +57,7 @@ cd angel-one-mcp-server
 uv sync
 ```
 
-To run the MCP server or scripts, use `uv run` so the project environment is used automatically:
+This repo is a **uv workspace**. The Angel One MCP server is the workspace member **`tools/angel_one_mcp/`**, with its own `pyproject.toml` and dependencies. From the repo root, `uv sync` installs the tool and its dependencies. To run the server or scripts:
 
 ```bash
 uv run python -m angel_one_mcp.server

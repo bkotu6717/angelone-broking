@@ -1,0 +1,25 @@
+[project]
+name = "angel-one-agent"
+version = "1.0.0"
+description = "Angel One trading and market data agent with MCP integration"
+requires-python = ">=3.10"
+dependencies = [
+    # Core ADK dependencies
+    "google-adk[eval]>=1.8.0",
+    "google-genai>=1.27.0",
+    "google-generativeai>=0.8.0",
+    "a2a-sdk>=0.3.0",
+    # Web server dependencies
+    "uvicorn>=0.30.0",
+    "httpx>=0.28.1",
+    # Utility dependencies
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["angel_one_agent"]

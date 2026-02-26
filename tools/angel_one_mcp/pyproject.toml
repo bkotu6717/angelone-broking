@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "angel-one-mcp"
+version = "0.1.0"
+description = "MCP server for Angel One (Angel Broking) trading and market data via SmartAPI."
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=3.0.2",
+    "python-dotenv",
+    "logzero",
+    "pyotp",
+    "requests",
+    "smartapi-python",
+    "websocket-client",
+]
+
+[tool.setuptools]
+packages = ["angel_one_mcp"]
+package-dir = {"angel_one_mcp" = "."}

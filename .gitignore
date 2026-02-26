@@ -20,6 +20,7 @@ parts/
 sdist/
 var/
 wheels/
+*.egg-info
 *.egg-info/
 .installed.cfg
 *.egg
@@ -91,4 +92,22 @@ venv.bak
 dmypy.json
 
 # Pyre type checker
-.pyre/ 
+.pyre/
+
+# Google ADK
+.adk/
+
+# Project-specific: logs and local run artifacts
+logs/
+
+# Cursor IDE (optional: remove if you want to commit .cursor/mcp.json for the team)
+.cursor/
+
+# Editor / IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Ruff (if used)
+.ruff_cache/ 

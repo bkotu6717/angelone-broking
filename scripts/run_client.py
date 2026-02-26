@@ -23,10 +23,6 @@ import argparse
 import asyncio
 import json
 import os
-import sys
-
-# Ensure package is importable
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))

@@ -51,7 +51,7 @@ class AngelOneMCPClient:
             server_url: MCP endpoint URL (e.g. http://127.0.0.1:3040/mcp). Used when use_stdio=False.
             use_stdio: If True, connect via STDIO by running the server script. Subprocess inherits
                        current process env (set ANGEL_ONE_* and MCP_TRANSPORT=stdio in .env or shell).
-            server_script: Path to server script (e.g. "src/angel_one_mcp/server.py"). Used when use_stdio=True.
+            server_script: Path to server script (e.g. "tools/angel_one_mcp/server.py"). Used when use_stdio=True.
                            Default: path to server.py in this package.
             timeout: Request timeout in seconds.
         """
@@ -61,7 +61,7 @@ class AngelOneMCPClient:
             # Default: server.py next to this client module
             pkg_dir = os.path.dirname(os.path.abspath(__file__))
             server_script = os.path.join(pkg_dir, "server.py")
-        self._server_script = server_script or "src/angel_one_mcp/server.py"
+        self._server_script = server_script or "tools/angel_one_mcp/server.py"
         self._timeout = timeout
         self._client: Optional[Client] = None
 
