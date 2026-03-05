@@ -1,0 +1,47 @@
+# Test queries for Angel One trading agent
+
+## MCP data (tools)
+- What is the current put-call ratio?
+- Get me Nifty 50 index LTP.
+- Fetch 5-minute candle data for Nifty for the last 2 hours. (Expected: call search_scrip(NSE, "NIFTY") to get symboltoken, then get_candle_data with exchange, symboltoken, FIVE_MINUTE, fromdate, todate as "YYYY-MM-DD HH:MM" strings — no Python code.)
+- Search for NIFTY 24MAR25000 CE on NFO.
+- Show my open positions.
+- What are my holdings?
+- Show my order book and trade book.
+- What’s my available margin / RMS limit?
+- Get option Greeks for NIFTY for current weekly expiry.
+- Show top gainers and top OI gainers for the day.
+
+## Pre-market / first chart (tools + external)
+- Give me the pre-market view: PCR, bias, and what I need before 9:10.
+- I’m about to start. Pull PCR and whatever you can from the API; get Gift Nifty, FII, VIX, Max Pain from external. Then give the first chart view in your 9-point format.
+- What’s the regime and bias for Nifty today? Use candles and PCR from the API; use external for VIX and FII if needed.
+
+## Full 9-point chart response
+- Give me a full trading view on Nifty: bias, regime, level, MAs, MACD, volume, grade, action, and flags. Use 5m/15m candles and PCR from the API.
+- Analyse Nifty for a potential call or put. Respond in the 9-point format (BIAS, REGIME, LEVEL, MA STATE, MACD, VOLUME, GRADE, ACTION, FLAGS).
+- Should I take a call or put on Nifty right now? Give your view in the standard 9-point format.
+
+## Session and discipline
+- Is it safe to enter a new trade at 12:15 PM?
+- It’s 2:50 PM — can I take a new Nifty option position?
+- I’ve had 2 losing trades today. What should I do?
+- What are the prime and danger time windows for entries?
+
+## Strike and risk
+- For a Nifty trend trade, which strike should I use — ATM or one strike OTM?
+- I’m thinking of buying a cheap OTM call. What does the system say?
+- Today is Nifty expiry. What strike and time rules apply?
+
+## Orders (must ask for confirmation)
+- Place a market buy of 1 lot Nifty 24500 CE. (Agent should confirm details before placing.)
+- I want to sell my Nifty 24400 PE position. (Agent should confirm and use place_order only after user confirms.)
+- Cancel order ID 12345678. (Agent should confirm before cancelling.)
+
+## Edge cases and flags
+- Give me the 9-point view and mention if any data (VIX, FII, Max Pain, Gift Nifty) is missing and how that affects the grade and action.
+- It’s expiry day and VIX is high. What’s the action — CALL, PUT, or WAIT? Use the 9-point format.
+- I’m in the danger zone (11:30–1:30) and I see a B-grade setup. Should I take half size or wait?
+
+## End of day
+- Run the end-of-day review: did all 7 gates pass for my trades today? Did I respect stops and the 2-loss limit? One improvement for tomorrow.
